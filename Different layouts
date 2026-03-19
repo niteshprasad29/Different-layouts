@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Layout Demo',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Basic Layouts'),
+          backgroundColor: Colors.blue, // Basic default color
+        ),
+        // ListView is used so the screen can scroll if it gets too long
+        body: ListView(
+          padding: const EdgeInsets.all(16.0),
+          children: [
+            
+            // --- 1. COLUMN AND ROW ---
+            const Text(
+              '1. Column and Row',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              color: Colors.grey[300],
+              padding: const EdgeInsets.all(10),
+              child: Column(
+                children: [
+                  const Text('Horizontal'),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: const [
+                      Text('This is a Row'),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            
+            const SizedBox(height: 30),
+
+
+            const Text(
+              '2. Expanded inside a Row',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Container(
+                  color: Colors.red,
+                  width: 50,
+                  height: 50,
+                  child: const Center(child: Text('Fixed')),
+                ),
+             
+                Expanded(
+                  child: Container(
+                    color: Colors.green,
+                    height: 50,
+                    child: const Center(child: Text('Expanded')),
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 30),
+
+
+            const Text(
+              '3.Overlapping',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            Stack(
+              children: [
+                Container(
+                  width: 150,
+                  height: 150,
+                  color: Colors.blue[200],
+                ),
+                Container(
+                  width: 100,
+                  height: 100,
+                  color: Colors.red[400],
+                ),
+                Container(
+                  width: 50,
+                  height: 50,
+                  color: Colors.green[800],
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 30),
+
+ 
+            const Text(
+               '4. Wrap Layout',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            // Wrap moves children to the next line when they run out of room
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                Container(
+                  color: Colors.purple[100],
+                  width: 100,
+                  height: 50,
+                  alignment: Alignment.center,
+                  child: const Text('Nitesh'),
+                ),
+                Container(
+                  color: Colors.purple[200],
+                  width: 100,
+                  height: 50,
+                  alignment: Alignment.center,
+                  child: const Text('Nitesh'),
+                ),
+                Container(
+                  color: Colors.purple[300],
+                  width: 100,
+                  height: 50,
+                  alignment: Alignment.center,
+                  child: const Text('Nitesh'),
+                ),
+                Container(
+                  color: Colors.purple[400],
+                  width: 100,
+                  height: 50,
+                  alignment: Alignment.center,
+                  child: const Text('Nitesh'),
+                ),
+                Container(
+                  color: Colors.purple[500],
+                  width: 100,
+                  height: 50,
+                  alignment: Alignment.center,
+                  child: const Text('Nitesh', style: TextStyle(color: Colors.white)),
+                ),
+              ],
+            ),
+            
+          ],
+        ),
+      ),
+    );
+  }
+}
